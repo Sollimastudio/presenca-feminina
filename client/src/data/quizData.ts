@@ -116,7 +116,7 @@ export const diagnosisResults: Record<string, DiagnosisResult> = {
     id: "presencaFeminina",
     name: "A Magnética",
     tagline: "Você é exceção. Mas exceção não significa perfeita.",
-    description: "Suas respostas sugerem abertura e comunicação direta em situações de vínculo. Observe se esse padrão também aparece quando há conflito ou incerteza.",
+    description: "Menos de 20% das mulheres chegam aqui. Você tem abertura real, não a abertura performática que a maioria faz nas redes sociais.",
     mainSignals: [
       "Você consegue receber sem imediatamente cobrar de volta",
       "Sua vulnerabilidade é seletiva — não aleatória",
@@ -124,7 +124,7 @@ export const diagnosisResults: Record<string, DiagnosisResult> = {
       "Sua presença atrai sem precisar de esforço visível",
       "Você se comunica sem joguinhos",
     ],
-    impact: "O seu desafio não é atrair — é manter. Observe se você mantém essa abertura também quando as coisas ficam difíceis, sem abrir mão dos seus limites.",
+    impact: "O seu desafio não é atrair — é manter. Quando as coisas ficam muito boas, alguma parte de você ainda quer testar. Isso é o único obstáculo que fica entre você e o que realmente quer.",
     guidance: "Você já tem o fundamento. O protocolo aqui não é corrigir — é afinar. A diferença entre atrair e reter está nos detalhes que a maioria das mulheres ignora.",
     color: "#C9A84C",
   },
@@ -142,7 +142,7 @@ export const diagnosisResults: Record<string, DiagnosisResult> = {
     ],
     impact: "O problema não é que as pessoas erradas chegam até você. É que você não se permite ficar com as certas. Sua instabilidade não é o problema — é o sintoma. A raiz é mais antiga.",
     guidance: "Você está a um passo de sair do ciclo. Mas esse passo exige que você pare de chamar de 'proteção' o que na verdade é sabotagem.",
-    color: "#D9B77D",
+    color: "#8B7D3A",
   },
   presencaModoDefesa: {
     id: "presencaModoDefesa",
@@ -156,9 +156,9 @@ export const diagnosisResults: Record<string, DiagnosisResult> = {
       "Frieza que você mistura com autopreservação",
       "Você precisa de tudo por conta própria — pedir ajuda dói",
     ],
-    impact: "A cautela pode ser uma forma legítima de proteção. Se ela aparece mesmo em relações seguras, vale observar se dificulta a proximidade que você deseja.",
+    impact: "A sua frieza não é frieza. É medo tão antigo que virou personalidade. E enquanto você vive convicta de que é forte, a vida que você quer fica esperando do lado de fora da sua fortaleza.",
     guidance: "Você não precisa se tornar fraca. Você precisa aprender a diferença entre proteção e prisão. Uma protege. A outra te mantém em cárcere privado — e você mesma é a carcereira.",
-    color: "#E3A8BC",
+    color: "#1B3A2D",
   },
 };
 
