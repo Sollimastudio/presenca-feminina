@@ -48,40 +48,40 @@
   --radius: 0.25rem;
 
   /* ESCURO — energia de tribunal, não de spa */
-  --background: #050505;
+  --background: #210d18;
   --foreground: #E8E0D0;
 
-  --card: #0f0f0f;
+  --card: #321321;
   --card-foreground: #E8E0D0;
 
-  --popover: #0f0f0f;
+  --popover: #321321;
   --popover-foreground: #E8E0D0;
 
   /* Dourado Sol Lima */
   --primary: #C9A84C;
-  --primary-foreground: #050505;
+  --primary-foreground: #210d18;
 
-  --secondary: #131313;
-  --secondary-foreground: #999080;
+  --secondary: #421a2b;
+  --secondary-foreground: #d5c0c8;
 
-  --muted: #1a1a1a;
-  --muted-foreground: #666050;
+  --muted: #502338;
+  --muted-foreground: #c5aeb8;
 
   --accent: #C9A84C;
-  --accent-foreground: #050505;
+  --accent-foreground: #210d18;
 
   --destructive: #c0392b;
   --destructive-foreground: #E8E0D0;
 
   --border: rgba(201, 168, 76, 0.15);
-  --input: #1a1a1a;
+  --input: #502338;
   --ring: #C9A84C;
 
-  --sidebar: #050505;
+  --sidebar: #210d18;
   --sidebar-foreground: #E8E0D0;
   --sidebar-primary: #C9A84C;
-  --sidebar-primary-foreground: #050505;
-  --sidebar-accent: #131313;
+  --sidebar-primary-foreground: #210d18;
+  --sidebar-accent: #421a2b;
   --sidebar-accent-foreground: #E8E0D0;
   --sidebar-border: rgba(201, 168, 76, 0.15);
   --sidebar-ring: #C9A84C;
@@ -176,7 +176,7 @@
   
   /* Button - Dourado sobre preto */
   .btn-primary {
-    @apply px-8 py-4 rounded-sm font-bold text-[#050505] tracking-wide uppercase text-sm;
+    @apply px-8 py-4 rounded-sm font-bold text-[#210d18] tracking-wide uppercase text-sm;
     background: #C9A84C;
     @apply transition-all duration-200;
     position: relative;
@@ -216,3 +216,5 @@
     @apply h-full bg-primary transition-all duration-300;
   }
 }
+body { background-image: radial-gradient(ellipse at top right, #54243b 0%, transparent 65%); }
+button:focus-visible, a:focus-visible { outline: 2px solid #e8cf91; outline-offset: 4px; }
