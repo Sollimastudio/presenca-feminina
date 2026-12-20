@@ -55,7 +55,7 @@ export default function QuizResult({
             Seu Resultado
           </h1>
           <p className="text-xl text-foreground/60">
-            Pontuacao: {score} de 30
+            Pontuação: {score} de 20
           </p>
         </motion.div>
 
@@ -125,7 +125,7 @@ export default function QuizResult({
         >
           <div className="bg-secondary/50 p-8 rounded-lg border border-border">
             <h3 className="text-2xl font-bold text-foreground mb-4">
-              Como Voce e Percebida
+              Possíveis efeitos nas relações
             </h3>
             <p className="text-foreground/80 leading-relaxed">
               {diagnosis.impact}
@@ -200,7 +200,7 @@ export default function QuizResult({
             O Que Vem Agora
           </h3>
           <p className="text-lg text-foreground/80 leading-relaxed mb-6">
-            Seu resultado nao mostra falta de valor. Mostra o modo como esse valor esta sendo comunicado. Quando a protecao vira identidade, o magnetismo diminui. A boa noticia e que isso pode ser ajustado. Veja agora como corrigir os sinais que estao reduzindo sua leveza, sua receptividade e a forma como voce e percebida.
+            Este resultado é uma hipótese de reflexão baseada nas suas respostas, não um diagnóstico clínico nem uma medida do seu valor. Limites e cautela são saudáveis quando há desrespeito ou risco. Escolha um comportamento que deseja observar nesta semana e experimente uma resposta diferente em uma situação segura.
           </p>
         </motion.div>
 
@@ -215,7 +215,7 @@ export default function QuizResult({
             onClick={handleGoToOffer}
             className="btn-primary text-lg"
           >
-            Acessar a Rota de Fuga
+            Conhecer o Protocolo da Atração
           </Button>
           <Button
             onClick={onRestart}
