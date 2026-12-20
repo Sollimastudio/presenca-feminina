@@ -68,10 +68,10 @@ export default function Quiz() {
                 transition={{ delay: 0.2, duration: 0.6 }}
               >
                 <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">
-                  O que a sua presença comunica?
+                  O seu magnetismo virou repulsao?
                 </h1>
                 <p className="text-xl text-foreground/70 mb-8 leading-relaxed">
-                  Descubra como seus padrões de comunicação, abertura e proteção podem influenciar suas relações.
+                  O diagnostico visceral que revela os padroes invisiveis que estao sabotando o seu valor e te deixando intocavel.
                 </p>
               </motion.div>
 
@@ -82,7 +82,7 @@ export default function Quiz() {
                 className="bg-secondary/50 p-8 rounded-lg mb-8 border border-border"
               >
                 <p className="text-sm md:text-base text-foreground/80 leading-relaxed">
-                  <strong>Antes de começar, responda com sinceridade.</strong> Pense em situações recentes e seguras, não na resposta ideal. Este é um exercício de autoconhecimento, não uma avaliação clínica.
+                  <strong>Antes de comecar, responda com brutalidade.</strong> Este teste nao acaricia o seu ego. Ele expoe o seu padrao quando as mascaras caem. Ninguem vai ver. Mas voce nao podera mais ignorar.
                 </p>
               </motion.div>
 
@@ -118,14 +118,14 @@ export default function Quiz() {
                     Pergunta {currentQuestion + 1} de {quizQuestions.length}
                   </span>
                   <span className="text-sm text-primary font-semibold">
-                    {Math.round((currentQuestion / quizQuestions.length) * 100)}%
+                    {Math.round(((currentQuestion + 1) / quizQuestions.length) * 100)}%
                   </span>
                 </div>
                 <div className="progress-bar">
                   <motion.div
                     className="progress-fill"
                     initial={{ width: 0 }}
-                    animate={{ width: `${(currentQuestion / quizQuestions.length) * 100}%` }}
+                    animate={{ width: `${((currentQuestion + 1) / quizQuestions.length) * 100}%` }}
                     transition={{ duration: 0.5 }}
                   />
                 </div>
