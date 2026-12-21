@@ -4,8 +4,9 @@ import { quizQuestions, calculateDiagnosis, diagnosisResults, diagnosisLadder } 
 import { Button } from "@/components/ui/button";
 import QuizResult from "@/components/QuizResult";
 import { track } from "@/lib/tracker";
-
-const HERO_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310419663032420666/7UJh3d9596UnSnriY2LXYF/hero-quiz-6cbhb9WsucGBWuRXQZbFtx.webp";
+import { ArrowRight, Layers } from "lucide-react";
+import Marca from "@/components/Marca";
+import HERO_IMAGE from "@/assets/presenca.webp";
 
 export default function Quiz() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -42,64 +43,31 @@ export default function Quiz() {
   const diagnosis = diagnosisResults[diagnosisId];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="quiz-page">
       <AnimatePresence mode="wait">
         {showIntro && (
-          <motion.div
-            key="intro"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="min-h-screen flex flex-col lg:flex-row items-center justify-center"
-          >
-            <div className="w-full lg:w-1/2 h-96 lg:h-screen overflow-hidden">
-              <img
-                src={HERO_IMAGE}
-                alt="Presenca Feminina"
-                className="w-full h-full object-cover"
-              />
+          <motion.main key="intro" className="capa" initial={false} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}>
+            <div className="capa-foto">
+              <img src={HERO_IMAGE} fetchPriority="high" alt="" width="1254" height="1254" />
             </div>
-
-            <div className="w-full lg:w-1/2 px-6 md:px-12 py-12 lg:py-0 flex flex-col justify-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-              >
-                <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">
-                  O seu magnetismo virou repulsao?
-                </h1>
-                <p className="text-xl text-foreground/70 mb-8 leading-relaxed">
-                  O diagnostico visceral que revela os padroes invisiveis que estao sabotando o seu valor e te deixando intocavel.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="bg-secondary/50 p-8 rounded-lg mb-8 border border-border"
-              >
-                <p className="text-sm md:text-base text-foreground/80 leading-relaxed">
-                  <strong>Antes de comecar, responda com brutalidade.</strong> Este teste nao acaricia o seu ego. Ele expoe o seu padrao quando as mascaras caem. Ninguem vai ver. Mas voce nao podera mais ignorar.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-              >
-                <Button
-                  onClick={handleStartQuiz}
-                  className="btn-primary text-lg w-full md:w-auto"
-                >
-                  Iniciar Raio-X
+            <Marca />
+            <div className="capa-texto">
+              <h1>O seu magnetismo <em>virou repulsão?</em></h1>
+              <p className="capa-resumo">
+                O diagnóstico visceral que revela os padrões invisíveis que estão sabotando o seu valor e te deixando intocável.
+              </p>
+              <div className="capa-acao">
+                <Button onClick={handleStartQuiz} className="btn-primary">
+                  Iniciar Raio-X <ArrowRight className="size-5" aria-hidden="true" />
                 </Button>
-              </motion.div>
+                <span><Layers size={17} aria-hidden="true" />{quizQuestions.length} perguntas</span>
+              </div>
+              <p className="capa-nota">
+                <strong>Antes de começar, responda com brutalidade.</strong>{" "}
+                Este teste não acaricia o seu ego. Ele expõe o seu padrão quando as máscaras caem. Ninguém vai ver. Mas você não poderá mais ignorar.
+              </p>
             </div>
-          </motion.div>
+          </motion.main>
         )}
 
         {!showIntro && !showResult && (
@@ -109,12 +77,13 @@ export default function Quiz() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
-            className="min-h-screen flex flex-col justify-center py-12 px-6 md:px-12"
+            className="perguntas"
           >
-            <div className="max-w-2xl mx-auto w-full">
-              <div className="mb-12">
+            <div className="perguntas-conteudo">
+              <Marca />
+              <div className="progresso">
                 <div className="flex justify-between items-center mb-4">
-                  <span className="text-sm text-foreground/60">
+                  <span className="text-sm text-foreground/85">
                     Pergunta {currentQuestion + 1} de {quizQuestions.length}
                   </span>
                   <span className="text-sm text-primary font-semibold">
@@ -138,11 +107,11 @@ export default function Quiz() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4 }}
               >
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-12">
+                <h2 className="pergunta">
                   {quizQuestions[currentQuestion].question}
                 </h2>
 
-                <div className="space-y-4">
+                <div className="alternativas">
                   {quizQuestions[currentQuestion].options.map((option, index) => (
                     <motion.button
                       key={index}
@@ -150,11 +119,10 @@ export default function Quiz() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.1 * (index + 1), duration: 0.4 }}
                       onClick={() => handleAnswer(option.score)}
-                      className="w-full p-6 text-left border-2 border-border rounded-lg hover:border-primary hover:bg-secondary/30 transition-all duration-300 group"
+                      className="opcao"
                     >
-                      <p className="text-lg text-foreground group-hover:text-primary transition-colors">
-                        {option.text}
-                      </p>
+                      <span aria-hidden="true">{String.fromCharCode(65 + index)}</span>
+                      {option.text}
                     </motion.button>
                   ))}
                 </div>

@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
-
-const RESULTADO_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310419663032420666/7UJh3d9596UnSnriY2LXYF/resultado-diagnóstico-8ZJmPE6dGZAuuAE2khRCZb.webp";
+import Marca from "@/components/Marca";
+import RESULTADO_IMAGE from "@/assets/reflexo.webp";
 
 interface DiagnosisResult {
   id: string;
@@ -42,20 +42,21 @@ export default function QuizResult({
   };
 
   return (
-    <div className="min-h-screen bg-background py-12 px-6 md:px-12">
+    <div className="resultado">
       <div className="max-w-6xl mx-auto">
+        <Marca />
         {/* Result Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="cabecalho-resultado"
         >
-          <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-4">
+          <h1 className="titulo-resultado">
             Seu Resultado
           </h1>
-          <p className="text-xl text-foreground/60">
-            Pontuacao: {score} de 20
+          <p className="placar">
+            Pontuação: {score} de 20
           </p>
         </motion.div>
 
@@ -66,33 +67,32 @@ export default function QuizResult({
           transition={{ delay: 0.2, duration: 0.6 }}
           className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16 items-center"
         >
-          <div className="h-96 lg:h-full rounded-lg overflow-hidden">
+          <div className="resultado-foto">
             <img
               src={RESULTADO_IMAGE}
-              alt={diagnosis.name}
+              alt=""
               className="w-full h-full object-cover"
             />
           </div>
 
           <div>
             <div
-              className="w-16 h-1 mb-6 rounded-full"
-              style={{ backgroundColor: diagnosis.color }}
+              className="w-16 h-px mb-5 bg-primary"
             />
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-3">
               {diagnosis.name}
             </h2>
             {diagnosis.tagline && (
-              <p className="text-lg font-semibold mb-4" style={{ color: diagnosis.color }}>
+              <p className="text-lg font-semibold mb-4 text-primary">
                 {diagnosis.tagline}
               </p>
             )}
-            <p className="text-xl text-foreground/70 mb-8">
+            <p className="text-lg text-foreground/90 mb-8">
               {diagnosis.description}
             </p>
 
             <div className="mb-8">
-              <h3 className="text-lg font-semibold text-foreground mb-4">
+              <h3 className="sinais-titulo">
                 Seus Principais Sinais:
               </h3>
               <ul className="space-y-3">
@@ -105,8 +105,7 @@ export default function QuizResult({
                     className="flex items-start"
                   >
                     <span
-                      className="w-2 h-2 rounded-full mt-2 mr-3 flex-shrink-0"
-                      style={{ backgroundColor: diagnosis.color }}
+                      className="size-1.5 rotate-45 mt-2 mr-4 flex-shrink-0 bg-primary"
                     />
                     <span className="text-foreground/80">{signal}</span>
                   </motion.li>
@@ -125,7 +124,7 @@ export default function QuizResult({
         >
           <div className="bg-secondary/50 p-8 rounded-lg border border-border">
             <h3 className="text-2xl font-bold text-foreground mb-4">
-              Como Voce e Percebida
+              Como Você é Percebida
             </h3>
             <p className="text-foreground/80 leading-relaxed">
               {diagnosis.impact}
@@ -134,7 +133,7 @@ export default function QuizResult({
 
           <div className="bg-secondary/50 p-8 rounded-lg border border-border">
             <h3 className="text-2xl font-bold text-foreground mb-4">
-              Seu Proximo Passo
+              Seu Próximo Passo
             </h3>
             <p className="text-foreground/80 leading-relaxed">
               {diagnosis.guidance}
@@ -150,7 +149,7 @@ export default function QuizResult({
           className="mb-16"
         >
           <h3 className="text-2xl font-bold text-foreground mb-8 text-center">
-            A Escada de Evolucao
+            A Escada de Evolução
           </h3>
           <div className="space-y-3">
             {diagnosisLadder.map((level, index) => {
@@ -167,9 +166,9 @@ export default function QuizResult({
                       : "border-border bg-secondary/30 hover:border-primary/50"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center gap-3 justify-between">
                     <div>
-                      <p className="text-sm text-foreground/60">Nivel {level.level}</p>
+                      <p className="text-sm text-foreground/60">Nível {level.level}</p>
                       <p className="text-lg font-semibold text-foreground">
                         {level.name}
                       </p>
@@ -179,7 +178,7 @@ export default function QuizResult({
                     </div>
                     {isCurrentLevel && (
                       <span className="text-primary font-bold text-sm">
-                        VOCE ESTA AQUI
+                        VOCÊ ESTÁ AQUI
                       </span>
                     )}
                   </div>
@@ -200,7 +199,7 @@ export default function QuizResult({
             O Que Vem Agora
           </h3>
           <p className="text-lg text-foreground/80 leading-relaxed mb-6">
-            Seu resultado nao mostra falta de valor. Mostra o modo como esse valor esta sendo comunicado. Quando a protecao vira identidade, o magnetismo diminui. A boa noticia e que isso pode ser ajustado. Veja agora como corrigir os sinais que estao reduzindo sua leveza, sua receptividade e a forma como voce e percebida.
+            Seu resultado não mostra falta de valor. Mostra o modo como esse valor está sendo comunicado. Quando a proteção vira identidade, o magnetismo diminui. A boa notícia é que isso pode ser ajustado. Veja agora como corrigir os sinais que estão reduzindo sua leveza, sua receptividade e a forma como você é percebida.
           </p>
         </motion.div>
 
@@ -220,9 +219,9 @@ export default function QuizResult({
           <Button
             onClick={onRestart}
             variant="outline"
-            className="text-lg"
+            className="btn-reiniciar"
           >
-            Refazer Diagnostico
+            Refazer Diagnóstico
           </Button>
         </motion.div>
       </div>

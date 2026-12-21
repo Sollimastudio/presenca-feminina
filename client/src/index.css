@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap');
-
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -45,48 +43,47 @@
 }
 
 :root {
-  --radius: 0.25rem;
+  --radius: 0.875rem;
 
-  /* ESCURO — energia de tribunal, não de spa */
-  --background: #210d18;
-  --foreground: #E8E0D0;
+  --background: #360817;
+  --foreground: #fff6e9;
 
-  --card: #321321;
-  --card-foreground: #E8E0D0;
+  --card: #491226;
+  --card-foreground: #fff6e9;
 
-  --popover: #321321;
-  --popover-foreground: #E8E0D0;
+  --popover: #491226;
+  --popover-foreground: #fff6e9;
 
   /* Dourado Sol Lima */
-  --primary: #C9A84C;
-  --primary-foreground: #210d18;
+  --primary: #f3cd8f;
+  --primary-foreground: #360817;
 
-  --secondary: #421a2b;
+  --secondary: #691e38;
   --secondary-foreground: #d5c0c8;
 
   --muted: #502338;
   --muted-foreground: #c5aeb8;
 
-  --accent: #C9A84C;
-  --accent-foreground: #210d18;
+  --accent: #f3cd8f;
+  --accent-foreground: #360817;
 
   --destructive: #c0392b;
-  --destructive-foreground: #E8E0D0;
+  --destructive-foreground: #fff6e9;
 
-  --border: rgba(201, 168, 76, 0.15);
+  --border: rgba(247, 204, 152, 0.25);
   --input: #502338;
-  --ring: #C9A84C;
+  --ring: #f3cd8f;
 
-  --sidebar: #210d18;
-  --sidebar-foreground: #E8E0D0;
-  --sidebar-primary: #C9A84C;
-  --sidebar-primary-foreground: #210d18;
-  --sidebar-accent: #421a2b;
-  --sidebar-accent-foreground: #E8E0D0;
-  --sidebar-border: rgba(201, 168, 76, 0.15);
-  --sidebar-ring: #C9A84C;
+  --sidebar: #360817;
+  --sidebar-foreground: #fff6e9;
+  --sidebar-primary: #f3cd8f;
+  --sidebar-primary-foreground: #360817;
+  --sidebar-accent: #691e38;
+  --sidebar-accent-foreground: #fff6e9;
+  --sidebar-border: rgba(247, 204, 152, 0.25);
+  --sidebar-ring: #f3cd8f;
 
-  --chart-1: #C9A84C;
+  --chart-1: #f3cd8f;
   --chart-2: #a08030;
   --chart-3: #7a6020;
   --chart-4: #504010;
@@ -94,127 +91,479 @@
 }
 
 
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("./assets/cormorant-garamond.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("./assets/cormorant-garamond-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/dm-sans.woff2") format("woff2");
+}
+
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  
+  * { @apply border-border outline-ring/50; }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    font-family: "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  
-  h1 {
-    @apply text-5xl md:text-6xl leading-tight;
-  }
-  
-  h2 {
-    @apply text-4xl md:text-5xl leading-tight;
-  }
-  
-  h3 {
-    @apply text-3xl md:text-4xl leading-tight;
-  }
-  
-  p {
-    @apply text-lg leading-relaxed;
-  }
-  button:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]),
-  [type="button"]:not(:disabled),
-  [type="submit"]:not(:disabled),
-  [type="reset"]:not(:disabled),
-  a[href],
-  select:not(:disabled),
-  input[type="checkbox"]:not(:disabled),
-  input[type="radio"]:not(:disabled) {
-    @apply cursor-pointer;
-  }
-  
-  /* Premium button styling */
-  button {
-    font-family: 'Lora', serif;
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
     font-weight: 600;
-    transition: all 0.3s ease;
+    line-height: 1.04;
+    letter-spacing: -.03em;
+    text-wrap: balance;
   }
+  p { line-height: 1.6; }
+  button:not(:disabled), a[href] { cursor: pointer; }
+  ::selection { background: #f5d8a6; color: #470d20; }
 }
 
-@layer components {
-  .container {
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #ffe4ad;
+  outline-offset: 4px;
+}
 
-  .flex {
-    min-height: 0;
-    min-width: 0;
-  }
+/* Assinatura */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: .87rem;
+  color: var(--primary);
+  width: fit-content;
+}
+.marca svg { width: 3.2rem; }
+.marca span {
+  display: block;
+  text-transform: uppercase;
+  font-size: .88rem;
+  line-height: 1.3;
+  letter-spacing: .255em;
+  font-weight: 550;
+}
+.marca small {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  font: italic 500 1.18rem/1.2 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .035em;
+}
+.marca small::before, .marca small::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: .5;
+}
 
-  @media (min-width: 640px) {
-    .container {
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
-    }
-  }
+.btn-primary, .btn-reiniciar {
+  white-space: normal;
+  text-align: center;
+  height: auto;
+  min-height: 3.55rem;
+  max-width: 100%;
+  padding: .95rem clamp(1.25rem, 2.5vw, 2.75rem);
+  border-radius: 100px;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  transition: transform .22s, box-shadow .22s, background-color .22s;
+}
+.btn-primary {
+  color: #41091a;
+  background: linear-gradient(105deg, #e8b877, #ffe1ab 46%, #eebe7d);
+  box-shadow: 0 9px 26px #23030f4d, inset 0 1px 0 #fff3d1aa;
+}
+.btn-primary:active { transform: scale(.985); }
+.btn-primary svg { transition: transform .22s; }
+.btn-reiniciar { color: var(--primary); border-color: #f3cd8f75; }
+@media (hover: hover) {
+  .btn-primary:hover { box-shadow: 0 6px 24px #ffc57940; transform: translateY(-2px); }
+  .btn-primary:hover svg { transform: translateX(4px); }
+  .btn-reiniciar:hover { background: #ffddae15; }
+}
 
-  @media (min-width: 1024px) {
-    .container {
-      padding-left: 2rem;
-      padding-right: 2rem;
-      max-width: 1280px;
-    }
+/* Abertura */
+.capa {
+  isolation: isolate;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(2.25rem, 6svh, 5.5rem) 0 clamp(2.5rem, 7svh, 6rem) max(7vw, calc((100vw - 100rem) / 2));
+  background: radial-gradient(ellipse at 12% 32%, #690f2b, #48091e 44%, #2f0512 78%);
+  display: flex;
+  flex-direction: column;
+}
+.capa-foto {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 58%;
+  mask-image: linear-gradient(to right, transparent 0%, #0002 9%, #000a 28%, #000 48%);
+}
+.capa-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 29%;
+}
+.capa-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #27030fd9, transparent 25%), linear-gradient(90deg, #48091e8c, transparent 47%);
+}
+.capa-texto {
+  width: min(49vw, 52rem);
+  margin-block: auto;
+  padding: clamp(2.4rem, 7.5svh, 6rem) 0 clamp(1rem, 4.5svh, 3.25rem);
+}
+.capa h1 {
+  font-size: clamp(3.25rem, 6.08vw, 6.5rem);
+  letter-spacing: -.042em;
+  line-height: 1.045;
+  font-weight: 500;
+}
+.capa h1 em {
+  display: block;
+  color: var(--primary);
+  font-size: 1.08em;
+  letter-spacing: -.04em;
+  font-weight: 500;
+}
+.capa-resumo {
+  color: #ffede4;
+  font-size: clamp(1rem, 1.34vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.58;
+  max-width: min(91%, 26em);
+  margin-top: clamp(1.25rem, 3.3svh, 2.1rem);
+  text-wrap: pretty;
+}
+.capa-acao {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+  margin-block: clamp(1.625rem, 4.3svh, 3rem);
+}
+.capa-acao .btn-primary {
+  min-width: 15.5rem;
+  min-height: 3.875rem;
+  font-size: 1.125rem;
+  gap: 1.65rem;
+}
+.capa-acao span {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: #f0d8d3;
+  font-size: .92rem;
+}
+.capa-acao span svg { color: var(--primary); stroke-width: 1.5; }
+.capa-nota {
+  max-width: min(87%, 32.5em);
+  border-left: 1px solid #f1c88d99;
+  padding-left: 1.2rem;
+  color: #e2c6c9;
+  font-size: clamp(.92rem, 1.08vw, 1.06rem);
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+.capa-nota strong {
+  display: block;
+  color: #ffecd6;
+  font-weight: 600;
+  margin-bottom: .2em;
+}
+
+@media (max-width: 980px) and (orientation: landscape) {
+  .capa { padding-left: 5vw; }
+  .capa-acao { gap: 1rem; }
+  .capa-acao .btn-primary { min-width: 12rem; min-height: 3.4rem; gap: 1rem; }
+}
+
+@media (max-width: 740px), (max-width: 1080px) and (orientation: portrait) {
+  .capa {
+    padding: 0 0 2.375rem;
+    align-items: center;
+    background: radial-gradient(ellipse at 55% 39%, #680f29, #46091e 52%, #310713);
   }
-  
-  /* Button - Dourado sobre preto */
-  .btn-primary {
-    @apply px-8 py-4 rounded-sm font-bold text-[#210d18] tracking-wide uppercase text-sm;
-    background: #C9A84C;
-    @apply transition-all duration-200;
+  .capa-foto {
     position: relative;
-    overflow: hidden;
-  }
-  
-  .btn-primary::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
     width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-    transition: left 0.5s ease;
+    height: clamp(16rem, 45svh, 102vw);
+    mask-image: linear-gradient(black 57%, transparent 100%);
   }
-  
-  .btn-primary:hover::before {
-    left: 100%;
+  .capa-foto::after {
+    background: linear-gradient(180deg, #2c0615f5, #330615be 14%, transparent 34%);
   }
-  
-  .btn-primary:hover {
-    background: #d4a017;
-    transform: scale(1.01);
+  .capa-foto img { object-position: 50% 25%; }
+  .capa > .marca {
+    position: absolute;
+    top: max(1.1rem, env(safe-area-inset-top));
+    color: #ffdfaa;
+    text-shadow: 0 1px 8px #22000d;
   }
-
-  .btn-primary:active {
-    @apply scale-95;
+  .marca { gap: .55rem; }
+  .marca svg { width: 2.35rem; }
+  .marca span { font-size: .7rem; letter-spacing: .24em; }
+  .marca small { font-size: .98rem; }
+  .capa-texto {
+    text-align: center;
+    width: min(100% - 2.25rem, 36rem);
+    padding: 0;
+    margin: clamp(-4rem, -6.6svh, -2.5rem) 0 0;
   }
-  
-  /* Progress bar styling */
-  .progress-bar {
-    @apply h-1 bg-secondary rounded-full overflow-hidden;
+  .capa h1 { font-size: clamp(2.35rem, 11.9vw, 4.6rem); line-height: 1.04; }
+  .capa-resumo {
+    margin: clamp(1rem, 2.5svh, 1.6rem) auto 0;
+    max-width: min(100%, 25em);
+    font-size: clamp(1rem, 3vw, 1.16rem);
+    line-height: 1.5;
+    text-wrap: balance;
   }
-  
-  .progress-fill {
-    @apply h-full bg-primary transition-all duration-300;
+  .capa-acao {
+    margin-block: clamp(1.2rem, 3.5svh, 2rem) clamp(1.3rem, 3.2svh, 2rem);
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .capa-acao .btn-primary { min-height: 3.5rem; width: min(100% - 1rem, 21rem); }
+  .capa-acao span { font-size: .825rem; }
+  .capa-acao span svg { width: .9rem; }
+  .capa-nota {
+    margin-inline: auto;
+    border: none;
+    border-top: 1px solid var(--border);
+    padding: 1.125rem .25rem 0;
+    max-width: min(100%, 32em);
+    font-size: .9rem;
   }
 }
-body { background-image: radial-gradient(ellipse at top right, #54243b 0%, transparent 65%); }
-button:focus-visible, a:focus-visible { outline: 2px solid #e8cf91; outline-offset: 4px; }
+
+/* Perguntas */
+.perguntas, .resultado, .oferta {
+  background: radial-gradient(ellipse 95% 46rem at 38% 0, #68132f 0, #460a20 50%, transparent), #320815;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.perguntas {
+  display: grid;
+  justify-items: center;
+  padding: clamp(2rem, 7svh, 5.25rem) 1.5rem;
+}
+.perguntas-conteudo { width: min(100%, 45rem); }
+.perguntas .marca, .resultado .marca { margin: 0 auto; }
+.progresso { margin: clamp(2.25rem, 8svh, 6rem) 0 clamp(1.8rem, 5svh, 3rem); }
+.progress-bar {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ffebd125;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c38a53, #ffe0aa);
+}
+.pergunta {
+  font-size: clamp(2rem, 3.4vw, 3.125rem);
+  line-height: 1.07;
+  margin-bottom: clamp(1.55rem, 4.5svh, 2.75rem);
+  text-wrap: pretty;
+}
+.alternativas { display: grid; gap: 1rem; }
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--foreground);
+  padding: 1.2rem 1.45rem;
+  text-align: left;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  border-radius: var(--radius);
+  background-color: #ffffff08;
+  border: 1px solid var(--border);
+  transition: border-color .2s, background-color .2s;
+}
+.opcao span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--primary);
+  border: 1px solid #f3cd8f7d;
+  border-radius: 50%;
+  width: 2.1em;
+  height: 2.1em;
+  font-size: .92em;
+  font-weight: 500;
+}
+.opcao:focus-visible { background-color: #f8d69e15; }
+@media (hover: hover) {
+  .opcao:hover { background-color: #f8d69e12; border-color: var(--primary); }
+  .opcao:hover span { background-color: var(--primary); color: var(--background); }
+}
+
+/* Resultado */
+.resultado {
+  padding: clamp(2rem, 5svh, 4rem) 6vw 5rem;
+}
+.cabecalho-resultado {
+  text-align: center;
+  margin: 2.625rem 0 3rem;
+}
+.titulo-resultado {
+  font-size: clamp(2.65rem, 5vw, 4.5rem);
+  margin-bottom: .5rem;
+}
+.placar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--primary);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+.placar::before, .placar::after {
+  content: "";
+  width: 3.5rem;
+  height: 1px;
+  background: var(--border);
+}
+.resultado-foto {
+  aspect-ratio: 1 / 1.03;
+  max-height: 39rem;
+  overflow: hidden;
+  border-radius: 50% 50% 3px 3px / 48% 48% 3px 3px;
+  outline: 1px solid #dbaf72a3;
+  outline-offset: 6px;
+  margin: 7px 1.25rem 7px 7px;
+}
+.resultado-foto img { object-position: 42% 29%; }
+.resultado h2, .oferta h2 {
+  font-weight: 600;
+  font-size: clamp(2.5rem, 4.2vw, 3.5rem);
+  line-height: 1.04;
+}
+.resultado h3 {
+  color: var(--primary);
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  font-weight: 600;
+}
+.resultado h3.sinais-titulo {
+  margin-bottom: .85rem;
+  font: 550 1.125rem/1.3 "DM Sans", sans-serif;
+  letter-spacing: 0;
+}
+.resultado p, .resultado li { line-height: 1.6; }
+.resultado .text-foreground\/80, .oferta .text-foreground\/80 { color: #f2dede; }
+.resultado .text-foreground\/70, .oferta .text-foreground\/70 { color: #edd6d8; }
+.resultado .text-foreground\/60, .oferta .text-foreground\/60,
+.oferta .text-foreground\/40, .oferta .text-foreground\/50 { color: #dcbcc3; }
+
+/* Protocolo */
+.oferta-capa {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 78% 35%, #61102b, #370716 72%);
+}
+.oferta-foto {
+  position: relative;
+  mask-image: linear-gradient(90deg, #000 70%, transparent 100%);
+}
+.oferta-foto img {
+  position: absolute;
+  object-position: 53% 44%;
+}
+.oferta-texto {
+  margin-block: auto;
+  padding: clamp(2.5rem, 6svh, 5rem) 6vw clamp(2.5rem, 6svh, 5rem) 2vw;
+  max-width: 50rem;
+}
+.oferta h1 {
+  font-size: clamp(2.7rem, 4.45vw, 4.45rem);
+  font-weight: 550;
+  line-height: 1;
+  text-wrap: pretty;
+}
+.oferta h1 span { font-style: italic; }
+.oferta .tracking-widest {
+  letter-spacing: .19em;
+  font-size: .77rem;
+  color: var(--primary);
+}
+.oferta section:not(.oferta-capa) { border-top: 1px solid var(--border); }
+.oferta section:last-child p:first-child {
+  text-wrap: balance;
+  font: italic 500 clamp(1.9rem, 3.2vw, 3rem)/1.18 "Cormorant Garamond", Georgia, serif;
+  color: #ffecd1;
+}
+
+@media (max-width: 1023px) {
+  .resultado-foto {
+    width: calc(100% - 14px);
+    max-width: 36rem;
+    aspect-ratio: 1.6;
+    border-radius: var(--radius);
+    margin-inline: auto;
+  }
+  .resultado .grid { gap: 1.5rem; }
+  .resultado .mb-16 { margin-bottom: 2.6rem; }
+  .oferta-capa {
+    display: block;
+    padding-bottom: 2.75rem;
+  }
+  .oferta-foto {
+    height: min(73vw, 45svh);
+    mask-image: linear-gradient(black 50%, transparent);
+  }
+  .oferta-texto {
+    position: relative;
+    padding: 0;
+    margin: -3.25rem auto 0;
+    width: min(87%, 38rem);
+  }
+  .oferta-texto h1 { font-size: clamp(2.4rem, 8.8vw, 3.7rem); }
+}
+@media (max-width: 640px) {
+  .perguntas { padding: 1.6rem 1.2rem 2.5rem; }
+  .progresso { margin: clamp(1.7rem, 6svh, 3rem) 0 1.8rem; }
+  .pergunta { font-size: clamp(1.82rem, 8.2vw, 2.35rem); }
+  .opcao { padding: 1rem; gap: .9rem; font-size: 1rem; }
+  .alternativas { gap: .8rem; }
+  .cabecalho-resultado { margin: 1.75rem 0 1.65rem; }
+  .resultado .p-8, .resultado .p-6, .oferta .p-6 { padding: 1.3rem; }
+  .resultado .text-lg, .oferta p.text-lg { font-size: 1rem; }
+  .resultado .btn-reiniciar, .oferta .btn-primary { width: 100%; }
+  .oferta .tracking-widest { font-size: .7rem; letter-spacing: .14em; }
+  .oferta .py-20 { padding: 3rem 6.5vw; }
+  .oferta .mb-12 { margin-bottom: 1.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .btn-primary svg, .opcao { transition: none; }
+}
+
+/* Janelas baixas, como a de um notebook com as barras do navegador visíveis */
+@media (min-width: 741px) and (max-height: 710px) and (orientation: landscape) {
+  .capa { padding-block: 4.5svh; }
+  .capa-texto { padding-block: 1.65rem .5rem; }
+  .capa h1 { font-size: clamp(3rem, min(6.08vw, 12.2svh), 5rem); }
+  .capa-resumo { margin-top: 1rem; font-size: 1.05rem; max-width: min(92%, 30em); }
+  .capa-acao { margin-block: 1.4rem; }
+  .capa-acao .btn-primary { min-height: 3.4rem; }
+  .capa-nota { font-size: .9rem; max-width: min(95%, 37em); }
+}

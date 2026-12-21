@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/tracker";
+import SALES_IMAGE from "@/assets/seda.webp";
 
 const KIWIFY = "https://pay.kiwify.com.br/Jb7MI2C";
-const SALES_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310419663032420666/7UJh3d9596UnSnriY2LXYF/sales-page-Gt82rTNgHpppSn2Jt6PyJG.webp";
 
 const sinais = [
   "Você faz tudo certo — e as coisas ainda não ficam",
@@ -29,19 +29,19 @@ export default function SalesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="oferta">
 
       {/* HERO — soco no estômago */}
-      <section className="min-h-screen flex flex-col lg:flex-row">
-        <div className="w-full lg:w-1/2 h-72 lg:h-screen overflow-hidden">
-          <img src={SALES_IMAGE} alt="Sol Lima" className="w-full h-full object-cover" />
+      <section className="oferta-capa">
+        <div className="oferta-foto">
+          <img src={SALES_IMAGE} alt="" className="w-full h-full object-cover" />
         </div>
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="w-full lg:w-1/2 px-8 md:px-16 py-16 flex flex-col justify-center"
+          className="oferta-texto"
         >
           <p className="text-sm font-bold tracking-widest text-primary uppercase mb-6">
             Diagnóstico concluído — Sol Lima
